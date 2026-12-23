@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Leituras para o PROFEI</title>
+<meta name="claude:search" content="Indicador de leituras para o projeto do PROFEI. A pessoa marca tema, público, etapa, linha e o que quer fazer na pesquisa e recebe artigos, dissertações do PROFEI, teses de doutorado, livros, ideias de recurso educacional, caminhos de método e leis para citar, com link e o motivo de cada indicação.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--fundo:light-dark(#eef3f4,#10191c);--papel:light-dark(#ffffff,#182428);--tinta:light-dark(#14262b,#e6eff0);--suave:light-dark(#4b5f65,#a9babe);
+--linha:light-dark(#cad6d9,#33454b);--forte:light-dark(#0b5563,#7fcfdd);--sobreforte:light-dark(#ffffff,#0c1c20);--claro:light-dark(#d9eaed,#21383e);
+--x:light-dark(#c2321f,#ff9a85);--aviso:light-dark(#fff1d6,#3a2f19)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:17px/1.5 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-wrap:break-word}
+a{color:var(--forte);text-underline-offset:3px}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.1;margin:0 0 10px;text-wrap:balance}
+h2{font-size:25px;line-height:1.2;margin:0}h3{font-size:18px;line-height:1.35;margin:0}
+p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--x);outline-offset:2px}
+.topo{max-width:1240px;margin:auto;padding:34px 24px 22px}
+.topo p{max-width:62ch;color:var(--suave)}
+.corpo{max-width:1240px;margin:auto;padding:0 24px 60px;display:grid;grid-template-columns:370px minmax(0,1fr);gap:28px;align-items:start}
+.ficha{background:var(--papel);border:1px solid var(--linha);border-radius:10px;padding:20px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+.exemplo{background:var(--claro);border-radius:8px;padding:12px 14px;font-size:16px;margin-bottom:14px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+h3.sub{font-size:15px;margin:14px 0 2px;color:var(--forte)}
+legend{padding:0;font-weight:700;font-size:18px}
+.dica{font-size:15px;color:var(--suave)}
+.grupo{padding:14px 0;border-top:1px solid var(--linha)}
+.grupo:first-of-type{border-top:0;padding-top:0}
+.op{display:flex;gap:10px;align-items:center;min-height:44px;padding:5px 0;cursor:pointer;line-height:1.3}
+.op input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;margin:0;border:2px solid var(--suave);border-radius:4px;background:var(--papel);cursor:pointer}
+.op input:checked{border-color:var(--x);background:linear-gradient(45deg,transparent 44%,var(--x) 44% 56%,transparent 56%),linear-gradient(-45deg,transparent 44%,var(--x) 44% 56%,transparent 56%)}
+.op:has(input:checked){font-weight:700}
+#q{width:100%;min-height:48px;border:2px solid var(--suave);border-radius:6px;background:var(--papel);padding:8px 12px;margin-top:8px}
+.bt{min-height:44px;border-radius:6px;border:1.5px solid var(--forte);background:transparent;color:var(--forte);padding:8px 14px;cursor:pointer;font-weight:700;font-size:16px}
+.bt:hover{background:var(--claro)}
+.bt.cheio{background:var(--forte);color:var(--sobreforte)}
+a.bt{display:inline-flex;align-items:center;text-decoration:none}
+a.bt.cheio:hover{text-decoration:underline}
+#lista li>a{overflow-wrap:anywhere}
+.bt[aria-pressed=true]{background:var(--claro)}
+.sec{background:var(--papel);border:1px solid var(--linha);border-radius:10px;padding:24px;margin-bottom:20px;scroll-margin-top:12px}
+.sec>.dica{margin-top:6px;max-width:68ch;font-size:16px}
+.atalhos{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.atalhos .bt{background:var(--papel)}
+.item{padding:20px 0;border-bottom:1px solid var(--linha)}
+.item:last-of-type{border-bottom:0;padding-bottom:4px}
+.item p{margin-top:6px;max-width:70ch}
+.ref{font-size:15px;color:var(--suave)}
+.motivo{font-size:16px}.motivo b{color:var(--forte)}
+.acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.aviso{background:var(--aviso);border-radius:8px;padding:14px 16px;margin-bottom:16px}
+.aviso p+p{margin-top:6px}
+dl{margin:10px 0 0;display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 16px;max-width:76ch}
+dt{font-weight:700}dd{margin:0}
+.mais{margin-top:16px}
+#lista ol{padding-left:22px;margin:14px 0 0}#lista li{margin-bottom:14px}
+textarea{width:100%;min-height:170px;margin-top:12px;border:2px solid var(--suave);border-radius:6px;background:var(--papel);padding:10px;font-size:16px}
+.barra{display:none}
+.recado{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--tinta);color:var(--papel);padding:12px 18px;border-radius:8px;max-width:calc(100vw - 32px);z-index:5}
+.recado:empty{display:none}
+.nota p{margin-top:10px;max-width:70ch}
+@media(max-width:900px){
+ .corpo{grid-template-columns:minmax(0,1fr);padding:0 16px 96px;gap:18px}.topo{padding:24px 16px 16px}
+ .ficha{position:static;max-height:none;padding:18px}.sec{padding:18px}
+ .barra{display:block;position:fixed;left:0;right:0;bottom:0;padding:10px 16px;background:var(--papel);border-top:1px solid var(--linha);z-index:4}
+ .barra .bt{width:100%}.recado{bottom:84px}
+}
+@media(min-width:600px) and (max-width:900px){.opcoes{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}}
+@media(max-width:520px){dl{grid-template-columns:minmax(0,1fr);gap:0}dd{margin-bottom:10px}}
+@media(prefers-reduced-motion:no-preference){.bt{transition:background .15s}}
+</style>
+</head>
+<body>
+<header class="topo">
+<h1>O que ler para o seu projeto</h1>
+<p>Marque com X o que você tem interesse em pesquisar. A página procura na base do curso e mostra artigos, dissertações do PROFEI, teses, livros, ideias de recurso, jeitos de pesquisar e leis para citar.</p>
+</header>
+<main class="corpo">
+<form class="ficha" id="ficha" aria-label="O que você quer pesquisar"></form>
+<div id="saida"><section class="sec"><p>Abrindo a base de textos…</p></section></div>
+</main>
+<div class="barra"><button class="bt cheio" id="ver" type="button">Ver indicações</button></div>
+<div class="recado" id="recado" role="status" aria-live="polite"></div>
+<script>
+{
+const NOMES={
+ T:{pol:'Políticas e direitos',gen:'Gênero e desigualdade social',rac:'Raça e relações étnico-raciais',ind:'Povos indígenas',cam:'Campo, águas, florestas e quilombolas',sur:'Educação bilíngue de surdos',con:'Convivência, preconceito e violência',fam:'Família e escola',dua:'Desenho Universal para a Aprendizagem (DUA)',ta:'Tecnologia assistiva',caa:'Comunicação alternativa',dig:'Tecnologias digitais e jogos',for:'Formação de professores',col:'Ensino colaborativo e AEE',apo:'Profissional de apoio',pln:'Plano individual (PEI)',pei:'Adaptação do currículo e avaliação',aba:'Análise do comportamento (ABA)',med:'Laudos e diagnóstico',alf:'Alfabetização, leitura e escrita',mat:'Matemática',fis:'Física e astronomia',qui:'Química',cie:'Ciências e Biologia',geo:'Geografia e História',art:'Arte, corpo e Educação Física'},
+ P:{tea:'Autismo',ahs:'Altas habilidades',di:'Deficiência intelectual',dv:'Deficiência visual',sur:'Surdez',df:'Deficiência física',apr:'TDAH, dislexia e dificuldades',imi:'Imigrantes'},
+ E:{inf:'Educação infantil',ini:'Anos iniciais',fin:'Anos finais',med:'Ensino médio',eja:'EJA'},
+ R:{eb:'E-book, guia ou caderno',seq:'Sequência didática ou plano de aula',jog:'Jogo de mesa ou digital',ta:'Tecnologia assistiva ou material de tocar',lib:'Material em Libras para surdos',aud:'Material com audiodescrição ou braille',caa:'Prancha de comunicação alternativa',app:'Aplicativo, site ou plataforma',vid:'Vídeo ou podcast',cur:'Curso ou formação para professores',pla:'Modelo de plano, PEI ou protocolo',liv:'Livro infantil ou história'},
+ L:{'1':'Linha I: diversidade e justiça social','2':'Linha II: acessibilidade e tecnologias','3':'Linha III: formação, currículo e práticas'},
+ O:{testar:'Testar uma proposta com minha turma',colegas:'Resolver um problema com os colegas',ouvir:'Ouvir professores, famílias ou estudantes',grupo:'Reunir um grupo para conversar',caso:'Entender um caso a fundo',muitos:'Saber a opinião de muita gente',leis:'Analisar leis e documentos',mapear:'Ver o que já foi pesquisado',criar:'Criar um material ou recurso'}
+};
+const GRUPOS=[['Ensino e escola',['for','col','apo','pln','pei','med','alf']],['Jeitos de ensinar',['dua','aba']],['Disciplinas',['mat','fis','qui','cie','geo','art']],['Acesso e tecnologia',['ta','caa','dig']],['Direitos e diversidade',['pol','gen','rac','ind','cam','sur','con','fam']]];
+const METODO={testar:'int',colegas:'int',ouvir:'ent',grupo:'gf',caso:'cas',muitos:'que',leis:'doc',mapear:'rev',criar:'dev'};
+const LINHA_DO_TEMA={pol:'1',gen:'1',rac:'1',ind:'1',cam:'1',sur:'1',con:'1',fam:'1',dua:'2',ta:'2',caa:'2',dig:'2',for:'3',col:'3',apo:'3',pei:'3',med:'3',alf:'3',mat:'3',fis:'3',qui:'3',cie:'3',geo:'3',pln:'3',aba:'3',art:'3'};
+const VAZIAS=new Set('a,o,as,os,e,de,da,do,das,dos,em,na,no,nas,nos,com,para,por,que,um,uma,uns,umas,ao,aos,sobre,como,se,meu,minha,meus,minhas,eu,quero,gosto,gostaria,pesquisar,estudar,pesquisa,tema,mais,muito,aluno,alunos,aluna,alunas,estudante,estudantes,escola,escolas,escolar,educacao,inclusao,inclusiva,inclusivo,professor,professora,professores,crianca,criancas'.split(','));
+const limpar=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+/* Tira o plural e as últimas letras, para "jogos" achar "jogo" e "indígenas" achar "indígena". */
+const raiz=p=>{p=p.replace(/s$/,'');return p.length>7?p.slice(0,p.length-2):p.length>5?p.slice(0,p.length-1):p};
+const palavras=q=>[...new Set(limpar(q).split(/[^a-z0-9]+/).filter(p=>p.length>2&&!VAZIAS.has(p)))];
+/* Palavras do dia a dia que na base aparecem com outro nome. */
+const OUTRO_NOME={racismo:['raca','racia'],negro:['raca','racia'],negra:['raca','racia'],preto:['raca','racia'],preta:['raca','racia'],autista:['autism'],tea:['autism'],cego:['visual'],cega:['visual'],braille:['braille','visual'],libras:['surd','libras'],creche:['creche','#inf'],bebe:['bebe','#inf'],bullying:['preconceito','convivencia'],violencia:['violencia'],superdotado:['superdotac'],down:['down','intelectual'],tdah:['tdah'],dua:['dua','desenho universal'],celular:['digita'],computador:['digita'],internet:['digita'],robotica:['robotica'],cadeirante:['fisica'],pais:['familia','pais'],mae:['familia','maes'],cuidador:['cuidador','apoio'],pei:['pei','individua'],aba:['aba'],cartilha:['cartilha','guia','book'],ebook:['book'],biologia:['biologia','ciencia'],ribeirinho:['ribeirinh'],refugiado:['imigrante'],migrante:['imigrante']};
+const formas=p=>OUTRO_NOME[p]||OUTRO_NOME[p.replace(/s$/,'')]||[raiz(p)];
+const separar=t=>limpar(t).split(/[^a-z0-9]+/);
+const tem=(t,p)=>formas(p).some(r=>t.some(w=>r.length<4?w===r:w.startsWith(r)));
+const textoDe=i=>separar([i.t,i.s,i.rec].join(' '));
+const etiquetasDe=i=>separar([...(i.T||[]).map(x=>NOMES.T[x]),...(i.P||[]).map(x=>NOMES.P[x]||''),...(i.E||[]).map(x=>NOMES.E[x]||'')].join(' ')).concat((i.E||[]).map(x=>'#'+x));
+const marcou=s=>!!(s.T.length||s.P.length||s.E.length||s.L||s.O.length||s.R.length||palavras(s.q).length);
+
+function pontuar(i,s){
+  const T=(i.T||[]).filter(x=>s.T.includes(x)),P=(i.P||[]).filter(x=>s.P.includes(x)),E=(i.E||[]).filter(x=>s.E.includes(x));
+  const L=s.L&&(i.L||[]).includes(s.L),O=s.O.filter(o=>(i.M||[]).includes(METODO[o]));
+  const pal=palavras(s.q),txt=pal.length?textoDe(i):[],eti=pal.length?etiquetasDe(i):[],noTexto=pal.filter(p=>tem(txt,p)),W=pal.filter(p=>noTexto.includes(p)||tem(eti,p));
+  const R=s.R.filter(x=>(i.R||[]).includes(x));
+  const central=s.T.length||s.P.length||palavras(s.q).length;
+  if(central?!(T.length||P.length||W.length):!(L||E.length||O.length||R.length))return null;
+  let n=0;
+  if(T.length)n+=4+(T.length-1)*2;
+  if(P.length)n+=4+(P.length-1);
+  if(T.includes((i.T||[])[0]))n+=.5;
+  if(!s.P.length&&(i.P||[]).includes('ger'))n+=.25;
+  n+=W.length*2+noTexto.length*2+(L?2:0)+(E.length?2:0)+(O.length?1.5:0)+(R.length?3:0);
+  if(s.P.length&&!P.length&&(i.P||[]).some(x=>x!=='ger')&&!(i.P||[]).includes('ger'))n-=2;
+  if(s.E.length&&!E.length&&!(i.E||[]).includes('ger'))n-=1;
+  if((i.E||[]).length===1&&i.E[0]==='sup')n=Math.max(.5,n-4);
+  if(i.n)n-=1;
+  if(n<=0)return null;
+  const porque=[...T.map(x=>NOMES.T[x]),...P.map(x=>NOMES.P[x]),...E.map(x=>NOMES.E[x]),...(L?['Linha '+'I'.repeat(+s.L)]:[]),...(O.length?['jeito de pesquisar']:[]),...(R.length?['tipo de recurso']:[]),...(W.length?['o que você escreveu ('+W.join(', ')+')']:[])];
+  return {i,n,porque};
+}
+const ordenar=(lista,s)=>lista.map(i=>pontuar(i,s)).filter(Boolean).sort((a,b)=>b.n-a.n||b.i.y-a.i.y||a.i.t.localeCompare(b.i.t));
+
+function livros(base,s){
+  return base.livros.map(b=>{
+    const alvo={...b,E:[],P:[],T:[]};
+    const caps=b.caps.map(c=>({c,r:pontuar({t:c[0],T:c[1],P:c[2],E:c[3]||[],L:[],M:[],y:0},s)})).filter(x=>x.r);
+    const L=s.L&&b.L.includes(s.L),so=!s.T.length&&!s.P.length&&!palavras(s.q).length;
+    if(!caps.length&&!(so&&L))return null;
+    return {b:alvo,caps:caps.sort((x,y)=>y.r.n-x.r.n).map(x=>x.c[0]),n:(caps.length?Math.max(...caps.map(x=>x.r.n)):0)+(L?2:0)+(b.free?1:0)};
+  }).filter(Boolean).sort((a,b)=>b.n-a.n);
+}
+function politicas(base,s){
+  return base.politicas.map(p=>{
+    const T=p.T.filter(x=>s.T.includes(x)),P=p.P.filter(x=>s.P.includes(x)),E=(p.E||[]).filter(x=>s.E.includes(x));
+    let n=T.length*2+P.length*3+E.length*1.5+(p.base?2.5:0);
+    if(!n)return null;
+    let olhe=p.olhe;
+    if(p.dyn){const o=[];const t=x=>s.T.includes(x);
+      if(s.E.includes('inf'))o.push('Objetivo 2 (qualidade da educação infantil)');
+      if(t('alf')||t('mat')&&s.E.includes('ini'))o.push('Objetivo 3 (alfabetização e matemática até o 2º ano)');
+      if(t('dig'))o.push('Objetivo 7 (educação digital)');
+      if(t('cam')||t('ind'))o.push('Objetivo 9 (educação indígena, do campo e quilombola)');
+      if(s.E.includes('eja'))o.push('Objetivo 11 (EJA)');
+      if(t('for'))o.push('Objetivo 17 (formação dos profissionais)');
+      olhe=[p.olhe,...o].join('; ');}
+    return {p,n,olhe,porque:p.base&&!T.length&&!P.length?['vale para qualquer tema de inclusão']:[...T.map(x=>NOMES.T[x]),...P.map(x=>NOMES.P[x]),...E.map(x=>NOMES.E[x])]};
+  }).filter(Boolean).sort((a,b)=>b.n-a.n).slice(0,6);
+}
+function metodos(base,s,diss){
+  if(s.O.length)return {m:base.metodos.filter(m=>s.O.includes(m.o)),pedido:true};
+  const c={};diss.slice(0,8).forEach(d=>d.i.M.forEach(m=>c[m]=(c[m]||0)+1));
+  const top=Object.keys(c).filter(k=>base.metodos.some(m=>m.id===k)).sort((a,b)=>c[b]-c[a]).slice(0,2);
+  return {m:top.map(k=>base.metodos.find(m=>m.id===k)),pedido:false};
+}
+const recente=(i,ano)=>i.y>=ano-10;
+function lacunas(base,s,ano){
+  const r=[];
+  for(const [k,nomes] of [['T',NOMES.T],['P',NOMES.P]])for(const x of s[k]){
+    const n=base.artigos.filter(a=>a[k].includes(x)&&recente(a,ano)&&!(a.E.length===1&&a.E[0]==='sup')).length;
+    if(n<6)r.push({nome:nomes[x],n});
+  }
+  for(const x of s.E){const n=base.artigos.filter(a=>a.E.includes(x)&&recente(a,ano)).length;if(n<3)r.push({nome:NOMES.E[x],n})}
+  return r;
+}
+function linhaProvavel(s){
+  const c={};s.T.forEach(t=>c[LINHA_DO_TEMA[t]]=(c[LINHA_DO_TEMA[t]]||0)+1);
+  const o=Object.entries(c).sort((a,b)=>b[1]-a[1]);
+  return o.length&&(o.length===1||o[0][1]>o[1][1])?o[0][0]:'';
+}
+const NL=s=>/[.?!]$/.test(s)?s:s+'.';
+const referencia=i=>i.a?`${i.a}. ${NL(i.t)} ${i.j}${i.v?', '+i.v:''}, ${i.y}. Disponível em: ${i.u}`:'';
+
+/* Mostra o recurso marcado; sem marca, sugere até 3 pelo tema e pelo público. */
+function recursos(base,s){
+  const quer=s.R.length?base.recursos.filter(q=>s.R.includes(q.id)):base.recursos.map(q=>({q,n:q.T.filter(x=>s.T.includes(x)).length*(q.T.length<4?2.5:2)+q.P.filter(x=>s.P.includes(x)).length*3})).filter(x=>x.n).sort((a,b)=>b.n-a.n).slice(0,3).map(x=>x.q);
+  const melhor=(lista,k)=>{const v={...s,R:[]};return lista.map((i,x)=>({i,n:(marcou(v)&&pontuar(i,v)||{n:0}).n,x})).sort((a,b)=>b.n-a.n||a.x-b.x).slice(0,k).map(x=>x.i)};
+  return {pedido:!!s.R.length,l:quer.map(q=>({q,ex:melhor(base.dissertacoes.filter(d=>d.R.includes(q.id)),2),art:melhor(q.A.map(a=>base.artigos.find(x=>x.id===a)),2)}))};
+}
+
+let BASE,TUDO;
+const ANO=new Date().getFullYear();
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const EXEMPLO={T:['col'],P:['tea'],E:['ini'],L:'',O:[],R:[],q:'',lista:[],exemplo:true};
+const VAZIO=()=>({T:[],P:[],E:[],L:'',O:[],R:[],q:'',lista:[],exemplo:false});
+let s=VAZIO(),aberto={};
+const ler=()=>{try{return JSON.parse(localStorage.getItem('leituras-profei'))}catch{return null}};
+const gravar=()=>{try{localStorage.setItem('leituras-profei',JSON.stringify(s))}catch{}};
+const arrumar=d=>{const v=VAZIO();if(!d||typeof d!=='object')return null;
+  for(const k of ['T','P','E','O','R'])v[k]=(Array.isArray(d[k])?d[k]:[]).filter(x=>x in NOMES[k]);
+  v.L=d.L in NOMES.L?d.L:'';v.q=String(d.q||'').slice(0,200);v.lista=(Array.isArray(d.lista)?d.lista:[]).filter(x=>TUDO[x]);v.exemplo=!!d.exemplo;return v};
+
+const opcoes=(k,tipo,so)=>Object.entries(NOMES[k]).filter(([c])=>!so||so.includes(c)).map(([c,n])=>`<label class="op"><input type="${tipo}" id="op-${k}-${c}" name="${k}" value="${c}"${(k==='L'?s.L===c:s[k].includes(c))?' checked':''}>${esc(n)}</label>`).join('');
+function ficha(){
+  $('ficha').innerHTML=`<div class="exemplo" id="exemplo"${s.exemplo?'':' hidden'}><p>Este é um exemplo já marcado. Apague e marque o seu.</p></div>
+  <button class="bt" type="button" id="apagar">Apagar tudo e começar</button>
+  <div class="grupo" style="margin-top:16px"><fieldset><legend>Tema</legend><p class="dica">Marque um ou dois.</p>${GRUPOS.map(([n,l])=>`<h3 class="sub">${n}</h3><div class="opcoes">${opcoes('T','checkbox',l)}</div>`).join('')}</fieldset></div>
+  <div class="grupo"><fieldset><legend>Público</legend><p class="dica">Deixe em branco se for para todos.</p><div class="opcoes">${opcoes('P','checkbox')}</div></fieldset></div>
+  <div class="grupo"><fieldset><legend>Etapa em que você trabalha</legend><div class="opcoes">${opcoes('E','checkbox')}</div></fieldset></div>
+  <div class="grupo"><fieldset><legend>O que você quer fazer na pesquisa</legend><div class="opcoes">${opcoes('O','checkbox')}</div></fieldset></div>
+  <div class="grupo"><fieldset><legend>Recurso que você quer criar</legend><p class="dica">Se ainda não sabe, deixe em branco e veja as ideias.</p><div class="opcoes">${opcoes('R','checkbox')}</div></fieldset></div>
+  <div class="grupo"><fieldset><legend>Linha do PROFEI</legend><div class="opcoes"><label class="op"><input type="radio" id="op-L-0" name="L" value=""${s.L?'':' checked'}>Ainda não sei</label>${opcoes('L','radio')}</div></fieldset></div>
+  <div class="grupo"><label for="q"><b>Ou escreva com suas palavras</b></label><p class="dica">Exemplo: jogos de leitura, recreio, creche.</p><input id="q" type="text" maxlength="200" autocomplete="off" value="${esc(s.q)}"></div>`;
+}
+const naLista=id=>s.lista.includes(id);
+const abrir=i=>i.u?`<a class="bt cheio" href="${esc(i.u)}" target="_blank" rel="noopener">Abrir o texto</a>`:'';
+/* Mostra a referência com o endereço clicável. */
+const refLink=i=>{const t=referencia(i),k=t.lastIndexOf(i.u);return i.u&&k>=0?esc(t.slice(0,k))+link(i.u,i.u):esc(t)};
+const acoes=i=>`<div class="acoes">${abrir(i)}<button class="bt" type="button" id="g-${i.id}" data-guardar="${i.id}" aria-pressed="${naLista(i.id)}">${naLista(i.id)?'Tirar da lista':'Guardar na lista'}</button><button class="bt" type="button" id="c-${i.id}" data-copiar="${i.id}">Copiar referência</button></div>`;
+const motivo=p=>`<p class="motivo"><b>Combina com:</b> ${esc(p.join(', '))}.</p>`;
+const link=(u,t)=>u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:esc(t);
+const prazo=i=>!recente(i,ANO)?`<p class="ref">Tem mais de 10 anos: não conta entre os 4 artigos do edital.</p>`:i.y===ANO-10?`<p class="ref">Está no limite dos 10 anos que o edital aceita.</p>`:'';
+const artigo=r=>`<article class="item"><h3>${link(r.i.u,r.i.t)}</h3><p class="ref">${esc(r.i.a)}. ${esc(r.i.j)}, ${r.i.y}.${r.i.n?' '+esc(r.i.n)+'.':''}</p><p>${esc(r.i.s)}</p>${motivo(r.porque)}${prazo(r.i)}${acoes(r.i)}</article>`;
+const dissert=r=>`<article class="item"><h3>${link(r.i.u,r.i.t)}</h3><p class="ref">${esc(r.i.a)}. ${esc(r.i.ies)}, ${r.i.y}.</p><p>${esc(r.i.s)}</p>${r.i.rec?`<p><b>Recurso que criou:</b> ${esc(r.i.rec)}.</p>`:''}${motivo(r.porque)}${acoes(r.i)}</article>`;
+const cortar=(k,l,n,f)=>{const a=aberto[k];return (a?l:l.slice(0,n)).map(f).join('')+(l.length>n?`<button class="bt mais" type="button" id="mais-${k}" data-mais="${k}">${a?'Mostrar menos':'Mostrar mais '+(l.length-n)}</button>`:'')};
+const vazio=t=>`<p style="margin-top:14px">${t}</p>`;
+
+function minhaLista(){
+  const n=s.lista.filter(x=>BASE.artigos.includes(TUDO[x])&&recente(TUDO[x],ANO)).length;
+  return `<section class="sec" id="lista"><h2>Minha lista</h2><p class="dica">${s.lista.length?`Você guardou ${n} de 4 artigos científicos que o edital pede.`:'Guarde aqui o que quer ler. O edital pede pelo menos 4 artigos científicos dos últimos 10 anos.'}</p>${s.lista.length?`<ol>${s.lista.map(x=>`<li>${refLink(TUDO[x])}<div class="acoes">${abrir(TUDO[x])}<button class="bt" type="button" id="r-${x}" data-guardar="${x}">Tirar da lista</button></div></li>`).join('')}</ol><button class="bt cheio" type="button" id="copiar-tudo" data-copiar="*">Copiar todas as referências</button>`:''}<div id="manual"></div></section>`;
+}
+const COMO=`<section class="sec nota"><h2>Antes de usar</h2>
+<p>As indicações saem de regras fixas: cada texto da base tem etiquetas de tema, público e etapa, e a página mostra os que mais combinam com o que você marcou. Nenhuma inteligência artificial escolhe na hora.</p>
+<p>As etiquetas e os resumos curtos foram feitos com ajuda de inteligência artificial, quase sempre a partir do resumo de cada texto, e ainda precisam da revisão do professor do curso.</p>
+<p>O edital de 2027 (item 5.32) proíbe usar inteligência artificial para indicar citações e referências no projeto. Por isso, trate esta página como ponto de partida para estudar: abra o texto, leia, decida se serve e faça também a sua própria busca. Se tiver dúvida, pergunte ao professor.</p>
+<p>A linha de cada dissertação e de cada tese é aproximada. Confira os dados da referência na página do texto antes de entregar.</p></section>`;
+
+function saida(){
+  const out=$('saida'),b=$('ver');
+  if(!marcou(s)){b.textContent='Marque um tema para começar';out.innerHTML=`<section class="sec"><h2>Marque o primeiro X</h2><p class="dica">Comece pelo tema. As indicações aparecem aqui na mesma hora.</p></section>${minhaLista()}${COMO}`;return}
+  const A=ordenar(BASE.artigos,s),D=ordenar(BASE.dissertacoes,s),X=ordenar(BASE.teses,s),Q=recursos(BASE,s),B=livros(BASE,s),M=metodos(BASE,s,D),P=politicas(BASE,s),F=lacunas(BASE,s,ANO),lp=s.L?'':linhaProvavel(s);
+  b.textContent=`Ver ${A.length+D.length+X.length+B.length} indicações`;
+  const ambos=s.T.length&&s.P.length&&![...A,...D].some(r=>r.i.T.some(x=>s.T.includes(x))&&r.i.P.some(x=>s.P.includes(x)));
+  const termos=[...s.T.map(x=>NOMES.T[x].replace(/\s*\(.*\)/,'')),...s.P.map(x=>NOMES.P[x])].slice(0,2).join(' ')||s.q;
+  const scielo=`<a href="https://search.scielo.org/?q=${encodeURIComponent(termos)}&lang=pt" target="_blank" rel="noopener">Procurar também na SciELO</a>`;
+  const avisos=[...F.map(f=>`<p>Sobre <b>${esc(f.nome)}</b>, a base tem ${f.n===0?'nenhum artigo':f.n===1?'só 1 artigo':'só '+f.n+' artigos'} dentro dos 10 anos. Você vai precisar procurar mais.</p>`),...(ambos?['<p>Nenhum texto da base junta exatamente esse tema com esse público. Abaixo estão os que tratam de um ou de outro.</p>']:[])];
+  out.innerHTML=`<nav class="atalhos" aria-label="Ir para">${[['artigos',`Artigos (${A.length})`],['diss',`Dissertações (${D.length})`],['teses',`Teses (${X.length})`],['livros',`Livros (${B.length})`],['recurso','Recurso'],['metodo','Como pesquisar'],['leis','Leis para citar'],['lista',`Minha lista (${s.lista.length})`]].map(([i,n])=>`<button class="bt" type="button" id="ir-${i}" data-ir="${i}">${n}</button>`).join('')}</nav>
+  ${avisos.length?`<div class="aviso">${avisos.join('')}<p>${scielo}</p></div>`:''}
+  ${lp?`<p style="margin-bottom:16px">Pelo tema, a linha mais próxima parece ser a <b>${esc(NOMES.L[lp])}</b>. Confira no edital.</p>`:''}
+  <section class="sec" id="artigos"><h2>Artigos científicos</h2><p class="dica">São estes que contam para os 4 artigos exigidos no edital, se tiverem até 10 anos.</p>${A.length?cortar('A',A,5,artigo):vazio('Nenhum artigo da base combina com o que você marcou. Tente outro tema ou outras palavras. '+scielo)}</section>
+  <section class="sec" id="diss"><h2>Dissertações do PROFEI</h2><p class="dica">Servem para ver como outra pessoa montou a pesquisa e o recurso. Não contam como artigo.</p>${D.length?cortar('D',D,3,dissert):vazio(`Nenhuma das ${BASE.dissertacoes.length} dissertações da base trata disso. Pode ser um bom espaço para a sua.`)}</section>
+  <section class="sec" id="teses"><h2>Teses de doutorado</h2><p class="dica">São pesquisas mais longas, boas para aprofundar a teoria. Não contam como artigo.</p>${X.length?cortar('X',X,3,dissert):vazio('Nenhuma tese da base trata disso.')}</section>
+  <section class="sec" id="livros"><h2>Livros</h2><p class="dica">Ajudam na parte teórica. Não contam como artigo.</p>${B.length?cortar('B',B,3,({b,caps})=>`<article class="item"><h3>${link(b.u,b.t)}</h3><p class="ref">${esc(b.r)} ${b.free?'Gratuito, no link.':'Livro pago: procure na biblioteca ou na livraria.'}</p>${caps.length?`<p><b>Veja a parte sobre:</b> ${esc(caps.slice(0,4).join('; '))}.</p>`:''}${b.nota?`<p>${esc(b.nota)}</p>`:''}${b.u?`<div class="acoes">${abrir(b)}</div>`:''}</article>`):vazio('Nenhum livro da base trata disso.')}</section>
+  <section class="sec" id="recurso"><h2>Recurso educacional</h2><p class="dica">${Q.pedido?'Veja como cada recurso que você marcou costuma ser feito.':Q.l.length?'Ideias que combinam com o tema e o público que você marcou.':'Marque um tema ou um tipo de recurso para ver ideias.'} O edital pede que o recurso nasça do problema da sua escola e se apoie em pelo menos 2 artigos.</p>
+  ${Q.l.map(({q,ex,art})=>`<article class="item"><h3>${esc(q.n)}</h3><dl><dt>O que é</dt><dd>${esc(q.o)}</dd><dt>Para quem</dt><dd>${esc(q.p)}</dd><dt>Como criar</dt><dd>${esc(q.f)}</dd><dt>Como testar</dt><dd>${esc(q.t)}</dd><dt>Cuidado</dt><dd>${esc(q.c)}</dd>${ex.length?`<dt>Quem já fez no PROFEI</dt><dd>${ex.map(d=>`${esc(d.rec)}: ${link(d.u,d.t)}`).join('<br>')}</dd>`:''}<dt>Artigos para apoiar</dt><dd>${art.map(a=>link(a.u,a.t)).join('<br>')}</dd></dl></article>`).join('')}
+  <p style="margin-top:14px">O edital não deixa usar inteligência artificial para propor o recurso. Use estas ideias para conhecer os caminhos, e decida o seu com o que você vive na escola.</p></section>
+  <section class="sec" id="metodo"><h2>Como pesquisar</h2><p class="dica">${M.pedido?'O melhor método é o que responde à sua pergunta. Estes combinam com o que você quer fazer.':M.m.length?'O melhor método é o que responde à sua pergunta. Estes são os mais usados nas dissertações acima. Marque o que você quer fazer na pesquisa para ver outros.':'Marque o que você quer fazer na pesquisa para ver o método que combina.'}</p>
+  ${M.m.map(m=>{const ex=(D.find(r=>r.i.M.includes(m.id))||{}).i;return `<article class="item"><h3>${esc(m.t)}</h3><dl><dt>Quando usar</dt><dd>${esc(m.quando)}</dd><dt>Instrumentos</dt><dd>${esc(m.inst)}</dd><dt>Análise</dt><dd>${esc(m.anal)}</dd><dt>Cuidado</dt><dd>${esc(m.cuid)}</dd>${ex?`<dt>Exemplo</dt><dd>${link(ex.u,ex.t)}</dd>`:''}<dt>Para citar</dt><dd>${esc(m.ref[0])} ${m.ref[1]?link(m.ref[1],'Abrir o texto'):''}</dd></dl></article>`}).join('')}
+  <p style="margin-top:14px">O edital pede o caminho metodológico, os instrumentos e a forma de análise. O curso dura 24 meses. Pesquisa que ouve ou observa pessoas costuma precisar de aprovação do comitê de ética antes de começar: veja a ${link('https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/Lei/L14874.htm','Lei nº 14.874/2024')}.</p></section>
+  <section class="sec" id="leis"><h2>Leis e políticas para citar</h2><p class="dica">O edital pede que o projeto esteja ligado a políticas públicas sobre o problema. Escolha uma ou duas e explique a ligação.</p>${P.map(r=>`<article class="item"><h3>${link(r.p.u,r.p.t)}</h3><p><b>${esc(r.p.n)}.</b> ${esc(r.p.serve)}</p><p><b>Onde olhar:</b> ${esc(r.olhe)}.</p>${motivo(r.porque)}${r.p.u?`<div class="acoes"><a class="bt cheio" href="${esc(r.p.u)}" target="_blank" rel="noopener">Abrir a lei</a></div>`:''}</article>`).join('')}</section>
+  ${minhaLista()}${COMO}`;
+}
+let relogio;const recado=t=>{$('recado').textContent=t;clearTimeout(relogio);relogio=setTimeout(()=>$('recado').textContent='',2600)};
+function manual(t){const m=$('manual');m.innerHTML='<label for="texto"><b>Copie daqui:</b></label><textarea id="texto" readonly></textarea>';$('texto').value=t;$('texto').focus();$('texto').select()}
+function copiar(t){const p=navigator.clipboard?.writeText?navigator.clipboard.writeText(t):Promise.reject();p.then(()=>recado('Referência copiada')).catch(()=>manual(t))}
+function mudar(foco){gravar();saida();$('exemplo').hidden=!s.exemplo;if(foco)$(foco)?.focus({preventScroll:true})}
+
+async function start(d){
+  try{const r=await fetch('base.json');if(!r.ok)throw 0;BASE=await r.json()}
+  catch{$('saida').innerHTML='<section class="sec"><h2>A base de textos não abriu</h2><p class="dica">Confira a internet e abra a página de novo.</p></section>';return}
+  TUDO=Object.fromEntries([...BASE.artigos,...BASE.dissertacoes,...BASE.teses].map(i=>[i.id,i]));
+  s=arrumar(d&&d.s)||arrumar(ler())||{...EXEMPLO,lista:[]};
+  ficha();saida();
+  $('ficha').addEventListener('submit',e=>e.preventDefault());
+  $('ficha').addEventListener('change',e=>{const i=e.target;if(!i.name)return;aberto={};
+    if(i.name==='L')s.L=i.value;else s[i.name]=i.checked?[...s[i.name],i.value]:s[i.name].filter(x=>x!==i.value);
+    s.exemplo=false;mudar()});
+  $('ficha').addEventListener('input',e=>{if(e.target.id==='q'){s.q=e.target.value;s.exemplo=false;aberto={};mudar()}});
+  $('ficha').addEventListener('click',e=>{if(e.target.id==='apagar'){s={...VAZIO(),lista:s.lista};aberto={};ficha();mudar('op-T-pol')}});
+  $('ver').addEventListener('click',()=>$('saida').scrollIntoView());
+  $('saida').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+    if(d.ir)$(d.ir).scrollIntoView();
+    else if(d.mais){aberto[d.mais]=!aberto[d.mais];saida();$(b.id)?.focus({preventScroll:true})}
+    else if(d.guardar){const tinha=naLista(d.guardar);s.lista=tinha?s.lista.filter(x=>x!==d.guardar):[...s.lista,d.guardar];mudar(b.id);recado(tinha?'Saiu da sua lista':'Guardado na sua lista')}
+    else if(d.copiar)copiar(d.copiar==='*'?s.lista.map(x=>referencia(TUDO[x])).join('\n\n'):referencia(TUDO[d.copiar]))});
+}
+window.claude?.hot?.snapshot?.(()=>({s}));
+if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
