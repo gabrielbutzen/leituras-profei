@@ -1,3 +1,3 @@
 # Leituras para o PROFEI
 
-Página que indica leituras para quem está preparando o projeto do PROFEI. A página é o arquivo `index.html` e os textos ficam em `base.json`.
+Página com duas abas: uma indica leituras para o projeto do PROFEI, a outra ajuda a montar o rascunho do projeto. A página é o arquivo `index.html` e os textos ficam em `base.json`.
