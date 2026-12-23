@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <title>Leituras para o PROFEI</title>
-<meta name="claude:search" content="Indicador de leituras para o projeto do PROFEI. A pessoa marca tema, público, etapa, linha e o que quer fazer na pesquisa e recebe artigos, dissertações do PROFEI, teses de doutorado, livros, ideias de recurso educacional, caminhos de método e leis para citar, com link e o motivo de cada indicação. Na aba Montar meu projeto, responde perguntas e sai com um rascunho nas cinco partes do edital, para baixar em Word.">
+<meta name="claude:search" content="Indicador de leituras para o projeto do PROFEI. A pessoa marca tema, público, etapa, linha e o que quer fazer na pesquisa e recebe artigos, dissertações do PROFEI, teses de doutorado, livros, ideias de recurso educacional, caminhos de método e leis para citar, com link e o motivo de cada indicação. Na aba Montar meu projeto, responde perguntas e sai com um rascunho nas cinco partes do edital, para baixar em Word. A aba Como usar explica o passo a passo.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <style>
@@ -66,6 +66,12 @@ textarea{width:100%;min-height:170px;margin-top:12px;border:2px solid var(--suav
 .recado:empty{display:none}
 .nota p{margin-top:10px;max-width:70ch}
 [hidden]{display:none!important}
+.faixa{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;background:var(--aviso);border-radius:8px;padding:10px 14px;margin-bottom:22px}.topo .faixa p{color:var(--tinta)}
+#guia{display:block}#guia .sec{max-width:920px}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:14px}.duas p{margin-top:4px}
+.passo-guia{list-style:none;margin:16px 0 0;padding:0}.passo-guia li{display:flex;gap:16px;padding:16px 0;border-top:1px solid var(--linha)}.passo-guia li:first-child{border-top:0}
+.passo-guia .n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--forte);color:var(--sobreforte);display:grid;place-items:center;font-weight:700}
+.passo-guia p{margin:4px 0 12px;max-width:66ch}
 .abas{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
 .abas .bt[aria-pressed=true]{background:var(--forte);color:var(--sobreforte)}
 .so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -104,13 +110,14 @@ textarea{width:100%;min-height:170px;margin-top:12px;border:2px solid var(--suav
 }
 @media(min-width:600px) and (max-width:900px){.opcoes{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}}
 @media(min-width:901px){#projeto .opcoes{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}}
-@media(max-width:520px){.monta{display:block}.monta select{width:100%;margin:8px 0 14px}.passos .bt{width:100%;margin:0!important}.menu-p ol{display:grid;grid-template-columns:1fr 1fr;gap:2px}.menu-p li button{font-size:16px;padding:6px 4px;gap:8px}dl{grid-template-columns:minmax(0,1fr);gap:0}dd{margin-bottom:10px}}
+@media(max-width:520px){.duas{grid-template-columns:minmax(0,1fr)}.abas .bt{padding:8px 11px}.monta{display:block}.monta select{width:100%;margin:8px 0 14px}.passos .bt{width:100%;margin:0!important}.menu-p ol{display:grid;grid-template-columns:1fr 1fr;gap:2px}.menu-p li button{font-size:16px;padding:6px 4px;gap:8px}dl{grid-template-columns:minmax(0,1fr);gap:0}dd{margin-bottom:10px}}
 @media(prefers-reduced-motion:no-preference){.bt{transition:background .15s}}
 </style>
 </head>
 <body>
 <header class="topo">
-<nav class="abas" aria-label="Partes da página"><button class="bt" type="button" id="aba-ler" data-aba="ler" aria-pressed="true">O que ler</button><button class="bt" type="button" id="aba-projeto" data-aba="projeto" aria-pressed="false">Montar meu projeto</button></nav>
+<nav class="abas" aria-label="Partes da página"><button class="bt" type="button" id="aba-ler" data-aba="ler" aria-pressed="true">O que ler</button><button class="bt" type="button" id="aba-projeto" data-aba="projeto" aria-pressed="false">Montar meu projeto</button><button class="bt" type="button" id="aba-guia" data-aba="guia" aria-pressed="false">Como usar</button></nav>
+<div class="faixa" id="faixa" hidden><p><b>Exemplo inventado.</b> Não copie. Nada do que mudar aqui fica guardado.</p><button class="bt" type="button" id="sair-exemplo">Sair do exemplo</button></div>
 <h1 id="tit">O que ler para o seu projeto</h1>
 <p id="sub">Marque com X o que você tem interesse em pesquisar. A página procura na base do curso e mostra artigos, dissertações do PROFEI, teses, livros, ideias de recurso, jeitos de pesquisar e leis para citar.</p>
 </header>
@@ -119,6 +126,7 @@ textarea{width:100%;min-height:170px;margin-top:12px;border:2px solid var(--suav
 <form class="ficha" id="ficha" aria-label="O que você quer pesquisar"></form>
 <div id="saida"><section class="sec"><p>Abrindo a base de textos…</p></section></div>
 </div>
+<div class="corpo" id="guia" hidden></div>
 <div class="corpo" id="projeto" hidden><nav class="menu-p" id="menu-p" aria-label="Partes do projeto"></nav><div id="tela-p" tabindex="-1"></div></div>
 </main>
 <div class="barra"><button class="bt cheio" id="ver" type="button">Ver indicações</button></div>
@@ -238,7 +246,7 @@ const EXEMPLO={T:['col'],P:['tea'],E:['ini'],L:'',O:[],R:[],q:'',lista:[],exempl
 const VAZIO=()=>({T:[],P:[],E:[],L:'',O:[],R:[],q:'',lista:[],exemplo:false});
 let s=VAZIO(),aberto={};
 const ler=()=>{try{return JSON.parse(localStorage.getItem('leituras-profei'))}catch{return null}};
-const gravar=()=>{try{localStorage.setItem('leituras-profei',JSON.stringify(s))}catch{}};
+const gravar=()=>{if(demo)return;try{localStorage.setItem('leituras-profei',JSON.stringify(s))}catch{}};
 const arrumar=d=>{const v=VAZIO();if(!d||typeof d!=='object')return null;
   for(const k of ['T','P','E','O','R'])v[k]=(Array.isArray(d[k])?d[k]:[]).filter(x=>x in NOMES[k]);
   v.L=d.L in NOMES.L?d.L:'';v.q=String(d.q||'').slice(0,200);v.lista=(Array.isArray(d.lista)?d.lista:[]).filter(x=>TUDO[x]);v.exemplo=!!d.exemplo;return v};
@@ -341,7 +349,7 @@ const PVAZIO=()=>({passo:0,T:[],P:[],E:[],O:[],R:[],barr:[],dados:[],anal:[],ond
 let p=PVAZIO(),aba='ler',mostraMais={};
 const lerP=()=>{try{return JSON.parse(localStorage.getItem('projeto-profei'))}catch{return null}};
 let guardou=true;
-const gravarP=()=>{try{localStorage.setItem('projeto-profei',JSON.stringify({...p,aba}));guardou=true}catch{guardou=false}};
+const gravarP=()=>{if(demo)return;try{localStorage.setItem('projeto-profei',JSON.stringify({...p,aba}));guardou=true}catch{guardou=false}};
 const textoLimpo=(o,max)=>Object.fromEntries(Object.entries(o&&typeof o==='object'&&!Array.isArray(o)?o:{}).filter(([,v])=>typeof v==='string').map(([k,v])=>[k,v.slice(0,max)]));
 function arrumarP(d){const v=PVAZIO();if(!d||typeof d!=='object')return v;
   for(const k in TROCA)v[k]=(Array.isArray(d[k])?d[k]:[]).filter(x=>Object.hasOwn(TROCA[k],x));
@@ -462,7 +470,7 @@ const ehLivro=m=>!m.ref[1]&&Object.values(LIVROS).some(l=>l.slice(0,18)===m.ref[
 /* Monta o rascunho nas cinco partes do item 5.25. h título, s subtítulo, p texto, f o que falta. */
 function rascunho(){const b=[],T=(k,f)=>tx(k)?b.push({p:tx(k),m:1}):b.push({f:'Falta '+f}),nomes=(k)=>p[k].map(x=>Array.isArray(TROCA[k][x])?TROCA[k][x][0]:TROCA[k][x]).join('; ');
   const S=t=>b.push({s:t}),L=(r,v)=>v&&b.push({p:`${r}: ${v}.`});
-  b.push({t:tx('titulo')||'[Falta o título]'});p.L?b.push({p:NOMES.L[p.L]+'.'}):b.push({f:'Falta escolher a linha de pesquisa'});
+  b.push({t:tx('titulo')||'[Falta o título]'});if(demo)b.push({f:'Exemplo inventado, só para demonstração. Não copie.'});p.L?b.push({p:NOMES.L[p.L]+'.'}):b.push({f:'Falta escolher a linha de pesquisa'});
   b.push({h:'1. Introdução e identificação do problema'});S('Minha trajetória');T('traj','contar a sua trajetória');S('Minha escola');L('Onde atuo',p.onde&&ONDE[p.onde]);L('Etapa',nomes('E'));T('escola','apresentar a escola');
   S('O problema');T('cena','contar uma cena real');L('Público',nomes('P'));L('Barreiras',nomes('barr'));if(tx('ja'))b.push({p:tx('ja'),m:1});T('prob','escrever o problema em uma frase');S('Ligação com a linha');T('pl','explicar por que essa linha');
   b.push({h:'2. Contextualização, justificativa e relevância'});S('Dados da minha escola');L('Fontes',nomes('dados'));T('dados','trazer dados da escola');S('Políticas públicas');L('Leis',p.leis.map(x=>BASE.politicas.find(q=>q.id===x)).map(q=>`${q.t}, ${q.n}`).join('; '));T('liga','explicar a ligação com a lei');
@@ -498,25 +506,27 @@ function docx(b){
   return new Blob([...partes,...dir,bin(22,[[4,0x06054b50],[2,0],[2,0],[2,arq.length],[2,arq.length],[4,tam],[4,pos],[2,0]])],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})}
 let baixa=null;
 const pedirBaixa=()=>window.claude?.use?window.claude.use('downloads').then(d=>{baixa=d}).catch(()=>{}):0;
-async function baixar(){const f='meu-projeto-profei.docx',d=docx(rascunho());
+async function baixar(){const f=demo?'exemplo-inventado.docx':'meu-projeto-profei.docx',d=docx(rascunho());
   if(window.claude?.use){if(!baixa){recado('Aqui não dá para baixar. Use Copiar o texto.');return}
     try{await baixa.save({filename:f,data:d});recado('Arquivo baixado')}catch(e){recado(e?.code==='declined'?'O arquivo não foi baixado':'Não deu para baixar. Use Copiar o texto.')}return}
   const a=document.createElement('a');a.href=URL.createObjectURL(d);a.download=f;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);recado('Baixando o arquivo')}
 
 function menuP(){const feitas=PASSOS.slice(0,7).filter(([k])=>pronto(k)).length;
-  $('menu-p').innerHTML=`<p><b>${feitas} de 7 partes completas</b></p><div class="trilho" aria-hidden="true"><span style="width:${feitas/7*100}%"></span></div><ol>${PASSOS.map(([k,n],i)=>`<li><button type="button" id="ps-${i}" data-passo="${i}"${p.passo===i?' aria-current="step"':''}><span class="n">${i<7?pronto(k)?'✓':i+1:'★'}</span>${n}${i<7&&pronto(k)?'<span class="so-leitor"> (completa)</span>':''}</button></li>`).join('')}</ol><p class="dica" id="guarda">${guardou?'O que você escreve fica guardado neste aparelho.':'Este navegador não está guardando. Baixe em Word antes de sair.'}</p>`}
+  $('menu-p').innerHTML=`<p><b>${feitas} de 7 partes completas</b></p><div class="trilho" aria-hidden="true"><span style="width:${feitas/7*100}%"></span></div><ol>${PASSOS.map(([k,n],i)=>`<li><button type="button" id="ps-${i}" data-passo="${i}"${p.passo===i?' aria-current="step"':''}><span class="n">${i<7?pronto(k)?'✓':i+1:'★'}</span>${n}${i<7&&pronto(k)?'<span class="so-leitor"> (completa)</span>':''}</button></li>`).join('')}</ol><p class="dica" id="guarda">${demo?'No exemplo, nada fica guardado.':guardou?'O que você escreve fica guardado neste aparelho.':'Este navegador não está guardando. Baixe em Word antes de sair.'}</p>`}
 function projeto(foco){menuP();const i=p.passo;$('tela-p').innerHTML=TELA[PASSOS[i][0]]()+`<div class="acoes passos">${i?`<button class="bt" type="button" data-passo="${i-1}">Voltar</button>`:''}${i<7?`<button class="bt cheio" type="button" data-passo="${i+1}">${i===6?'Ver meu rascunho':'Continuar: '+PASSOS[i+1][1]}</button>`:''}</div>`;if(foco)$(foco)?.focus({preventScroll:true})}
 function irPasso(i){p.passo=i;mostraMais={};gravarP();projeto();$('projeto').scrollIntoView();$('tela-p').focus({preventScroll:true})}
-function irAba(a){aba=a;gravarP();const pr=a==='projeto';$('ler').hidden=pr;$('projeto').hidden=!pr;document.querySelector('.barra').hidden=pr;
-  for(const x of ['ler','projeto'])$('aba-'+x).setAttribute('aria-pressed',x===a);
-  $('tit').textContent=pr?'Tire o projeto da cabeça':'O que ler para o seu projeto';$('sub').textContent=pr?'Responda uma parte de cada vez: marque X, escreva do seu jeito e saia com um rascunho nas cinco partes que o edital pede.':'Marque com X o que você tem interesse em pesquisar. A página procura na base do curso e mostra artigos, dissertações do PROFEI, teses, livros, ideias de recurso, jeitos de pesquisar e leis para citar.';
-  if(pr)projeto();else saida()}
+function irAba(a){aba=a;gravarP();const pr=a==='projeto',gu=a==='guia';$('ler').hidden=a!=='ler';$('guia').hidden=!gu;$('projeto').hidden=!pr;document.querySelector('.barra').hidden=a!=='ler';
+  for(const x of ['ler','projeto','guia'])$('aba-'+x).setAttribute('aria-pressed',x===a);
+  $('tit').textContent=gu?'Como usar este site':pr?'Tire o projeto da cabeça':'O que ler para o seu projeto';$('sub').textContent=gu?'Do primeiro X até o rascunho no Word, em 7 passos.':pr?'Responda uma parte de cada vez: marque X, escreva do seu jeito e saia com um rascunho nas cinco partes que o edital pede.':'Marque com X o que você tem interesse em pesquisar. A página procura na base do curso e mostra artigos, dissertações do PROFEI, teses, livros, ideias de recurso, jeitos de pesquisar e leis para citar.';
+  if(pr)projeto();else if(gu)guia();else saida()}
 function atualizar(k){ // mexe só no que depende do texto, sem tirar o cursor do campo
   if($('v-perg'))$('v-perg').innerHTML=verPergunta();for(const [v,c] of [['objv','obj'],['ev1','e1'],['ev2','e2'],['ev3','e3']])if($('v-'+c))$('v-'+c).innerHTML=verFrase(v,c);
   for(const c of ['cena','obj'])if($('c-'+c))$('c-'+c).innerHTML=conf(conferir(c))}
 function ligarProjeto(d){
-  const salvo=d&&d.p||lerP();p=arrumarP(salvo);aba=location.hash==='#projeto'||salvo?.aba==='projeto'?'projeto':'ler';pedirBaixa();
+  const salvo=d&&d.p||lerP();p=arrumarP(salvo);aba=['projeto','guia'].find(x=>location.hash==='#'+x)||(salvo?.aba==='projeto'?'projeto':'ler');pedirBaixa();
   document.querySelector('.abas').addEventListener('click',e=>{const b=e.target.closest('button');if(b)irAba(b.dataset.aba)});
+  $('sair-exemplo').addEventListener('click',sairExemplo);
+  $('guia').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='ver-exemplo')abrirExemplo();else if(b.dataset.g==='ler'){irAba('ler');scrollTo(0,0)}else if(b.dataset.g){irAba('projeto');irPasso(+b.dataset.g)}});
   const raiz_=$('projeto');let atraso,apagar=false;
   raiz_.addEventListener('input',e=>{const i=e.target,q=i.dataset;if(i.tagName!=='TEXTAREA'&&i.tagName!=='SELECT')return;
     if(q.t)p.tx[q.t]=i.value;else if(q.nota)(p.lidos[q.nota]=p.lidos[q.nota]||{}).nota=i.value;else if(q.of){ofi(q.of).f[q.k]=i.value;if(q.c)$('c-'+q.of).innerHTML=avisoPerg(i.value)}
@@ -538,6 +548,37 @@ function ligarProjeto(d){
     else if(b.id==='apagar-p'){if(!apagar){apagar=true;b.textContent='Apagar mesmo? Clique de novo';return}apagar=false;p=PVAZIO();irPasso(0);recado('Projeto apagado')}});
   irAba(aba)}
 
+/* ===== Aba "Como usar" e projeto de exemplo ===== */
+const PASSO_GUIA=[
+ ['Veja o que já existe','Na aba O que ler, marque com X o tema e o público. Guarde na lista o que chamar a sua atenção.','ler','Abrir O que ler'],
+ ['Abra e leia pelo menos dois textos','Clique em Abrir o texto. Ler antes ajuda a saber o que já foi feito e o que falta.','ler','Ir para os textos'],
+ ['Conte a sua escola e o problema','Na aba Montar meu projeto, faça as partes 1 e 2. Comece por uma cena que aconteceu de verdade.',0,'Abrir a parte 1'],
+ ['Mostre por que importa','Na parte 3, traga dados da escola, uma lei e os artigos que você leu. Marque "Já li" e escreva o que cada um ajuda a dizer.',2,'Abrir a parte 3'],
+ ['Escolha o que quer descobrir e como','Na parte 4, você faz a pergunta e o objetivo. A parte 5 muda conforme o que você marcou.',3,'Abrir a parte 4'],
+ ['Pense no recurso, na linha e no título','São as partes 6 e 7. O recurso precisa atacar a barreira que você contou na parte 2.',5,'Abrir a parte 6'],
+ ['Baixe o rascunho','Em Meu rascunho, veja o que falta e baixe em Word. Depois transforme em texto corrido e mostre ao professor.',7,'Abrir Meu rascunho']];
+const DUVIDAS=[
+ ['Preciso fazer tudo de uma vez?','Não. O que você escreve fica guardado neste aparelho. Feche e volte quando quiser.'],
+ ['Posso começar no celular e terminar no computador?','O texto não passa de um aparelho para o outro. Escolha um só. Se precisar trocar, baixe em Word antes. Num computador emprestado, baixe o seu texto e clique em Apagar meu projeto antes de sair.'],
+ ['Travei. E agora?','Procure o botão que começa com Travei. Ele traz perguntas e um exemplo inventado. Se só tiver 15 minutos, vá para a parte 2 e conte a cena.'],
+ ['Posso copiar o exemplo?','Não. Ele é inventado e serve só para ver o jeito. A banca vai perguntar sobre a sua escola.'],
+ ['A página escreve o projeto por mim?','Não. Ela pergunta, organiza e avisa o que falta. O texto é seu, porque o edital proíbe usar inteligência artificial para criar o conteúdo.'],
+ ['Isso conta como uso de inteligência artificial?','As perguntas, os exemplos e os resumos da página foram feitos com ajuda de inteligência artificial. Converse com o professor do curso sobre o que declarar no projeto (item 5.33 do edital).'],
+ ['Completei as 7 partes. Está pronto?','Está pronto para a primeira conversa com o professor. O edital pede de 5 a 7 laudas em texto corrido, com as leituras citadas dentro dos parágrafos.']];
+function guia(){$('guia').innerHTML=`<section class="sec"><h2>Duas abas, um projeto</h2><div class="duas"><div><h3>O que ler</h3><p>Mostra artigos, dissertações, teses, livros, leis e ideias de recurso sobre o seu tema.</p></div><div><h3>Montar meu projeto</h3><p>Faz perguntas em 7 partes e junta as suas respostas num rascunho.</p></div></div></section>
+ <section class="sec"><h2>Passo a passo</h2><ol class="passo-guia">${PASSO_GUIA.map(([t,d,a,b],i)=>`<li><span class="n" aria-hidden="true">${i+1}</span><div><h3>${t}</h3><p>${d}</p><button class="bt" type="button" id="g-ir-${i}" data-g="${a}">${b}</button></div></li>`).join('')}</ol></section>
+ <section class="sec"><h2>Veja um exemplo preenchido</h2><p class="dica">É um projeto inventado, quase completo, para passear pelas partes. O que você já escreveu fica guardado e volta quando sair.</p><div class="acoes"><button class="bt cheio" type="button" id="ver-exemplo">${demo?'Voltar ao exemplo':'Abrir o exemplo'}</button></div></section>
+ <section class="sec"><h2>Dúvidas comuns</h2>${DUVIDAS.map(([q,r])=>`<details class="ajuda"><summary>${q}</summary><p>${r}</p></details>`).join('')}</section>`}
+const LISTA_EXEMPLO=['u94588','u97591','x14','a18740'];
+const EXEMPLO_P={passo:0,onde:'srm',E:['ini'],T:['ta'],P:['df'],barr:['tec','ped'],dados:['mat','pei'],leis:['p2'],O:['observar','criar'],anal:['ass','ant'],R:['ta'],L:'2',cit:['ger'],
+ lidos:{u94588:{li:true,prob:true,nota:'Um acessório testado em sala facilitou o uso do celular e do tablet por estudantes com paralisia cerebral.'},u97591:{li:true,prob:true,rec:true,nota:'Um recurso simples, criado para uma tarefa certa, pode dar autonomia ao estudante na hora da avaliação.'},x14:{li:true,prob:true,rec:true,nota:'Mostra o passo a passo da criação de um recurso para um estudante com paralisia cerebral na sala de recursos.'},a18740:{li:true,prob:true,nota:'A escolha do recurso no AEE depende da colaboração entre os professores.'}},
+ of:{observar:{x:['Como o estudante participa','Que materiais são usados','Quem ajuda e em que momento'],f:{onde:'6 aulas de Português do 4º ano, ao longo de 2 meses.',mais:'Quanto tempo ele espera por ajuda\nEm que tarefas ele para',como:'Ficha para marcar durante a aula e diário de campo no mesmo dia.'}},criar:{x:['Uso numa aula de verdade','Conversa com quem usou'],f:{tarefa:'Copiar do quadro e responder no caderno. O lápis escapa da mão e o tempo acaba.',quem:'Um estudante do 4º ano que lê bem, fala as respostas e aponta com firmeza.',prim:'Um engrossador de lápis de espuma e uma prancha inclinada de papelão.',sinal:'Ele termina a tarefa com menos ajuda, no mesmo tempo da turma.'}}},
+ tx:{traj:'Sou professora há 11 anos e há 4 trabalho na sala de recursos. Comecei a procurar outros jeitos de escrever quando atendi um menino que sabia todas as respostas e não conseguia segurar o lápis.',escola:'Escola municipal de bairro, com 320 estudantes do 1º ao 5º ano. A sala de recursos atende 14 estudantes no contraturno.',cena:'Na aula de Português, enquanto a turma copia o texto do quadro, um estudante com deficiência física espera a professora escrever por ele. Quando ela chega, a turma já está na correção.',ja:'Tentei folhas ampliadas, mas o problema era segurar o lápis.',prob:'Estudantes com deficiência física do 4º ano ficam sem registrar as aulas porque a única forma aceita é a escrita à mão.',dados:'São 14 estudantes na educação especial, 3 com deficiência física. Nenhum dos 3 planos fala de recurso para escrever.',liga:'A lei garante recursos de tecnologia assistiva. Na escola, eles não chegam à sala comum.',novo:'O projeto olha para uma tarefa de todo dia, que é registrar a aula, e cria o recurso junto com quem vai usar.',pc:'Como',perg:'os estudantes com deficiência física do 4º ano registram o que aprendem nas aulas de Português',objv:'Compreender',obj:'como estudantes com deficiência física do 4º ano registram as aulas de Português em uma escola municipal',ev1:'Identificar',e1:'as tarefas em que o registro para',ev2:'Descrever',e2:'os apoios que a turma e os professores já usam',ev3:'Avaliar',e3:'um recurso de baixo custo para o registro das aulas',etica:'Direção, secretaria de educação, professora da turma, família e o próprio estudante. Depois, comitê de ética.',rq:'Um conjunto de apoios para escrever, de baixo custo, com um guia de como fazer.',rp:'Estudantes com deficiência física e os professores deles. O estudante passa a registrar sem esperar por alguém.',rd:'As observações vão mostrar em que momento o registro para. Cada apoio vai responder a um desses momentos.',rt:'Observar, fazer a primeira versão com o estudante, testar em aula, ajustar e escrever o guia.',res:'Que os três estudantes registrem mais partes da aula por conta própria e que os professores saibam montar os apoios.',pl:'O projeto cria e avalia um recurso de tecnologia assistiva para tirar uma barreira.'}};
+let demo=null;
+function faixa(){$('faixa').hidden=!demo}
+function abrirExemplo(){if(!demo){demo={p,s};s={...VAZIO(),T:['ta'],P:['df'],E:['ini'],lista:LISTA_EXEMPLO.filter(x=>TUDO[x])};p=arrumarP(EXEMPLO_P);aberto={};mostraMais={};ficha()}faixa();irAba('projeto');scrollTo(0,0)}
+function sairExemplo(){if(!demo)return;({p,s}=demo);demo=null;aberto={};mostraMais={};ficha();faixa();irAba('guia');scrollTo(0,0);recado('Seu projeto está de volta')}
+
 async function start(d){
   try{const r=await fetch('base.json');if(!r.ok)throw 0;BASE=await r.json()}
   catch{$('saida').innerHTML='<section class="sec"><h2>A base de textos não abriu</h2><p class="dica">Confira a internet e abra a página de novo.</p></section>';return}
@@ -557,7 +598,7 @@ async function start(d){
     else if(d.guardar){const tinha=naLista(d.guardar);s.lista=tinha?s.lista.filter(x=>x!==d.guardar):[...s.lista,d.guardar];mudar(b.id);recado(tinha?'Saiu da sua lista':'Guardado na sua lista')}
     else if(d.copiar)copiar(d.copiar==='*'?s.lista.map(x=>referencia(TUDO[x])).join('\n\n'):referencia(TUDO[d.copiar]))});
 }
-window.claude?.hot?.snapshot?.(()=>({s,p:{...p,aba}}));
+window.claude?.hot?.snapshot?.(()=>({s:demo?demo.s:s,p:{...(demo?demo.p:p),aba}}));
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data??{});
 }
 </script>
